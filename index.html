@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love's Study Sanctuary</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#090016;
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 20%,rgba(168,85,247,.3),transparent 30%),
+radial-gradient(circle at 80% 30%,rgba(99,102,241,.25),transparent 30%),
+radial-gradient(circle at 50% 80%,rgba(192,132,252,.2),transparent 35%);
+z-index:-2;
+}
+
+.stars{
+position:fixed;
+inset:0;
+background-image:
+radial-gradient(white 1px,transparent 1px);
+background-size:40px 40px;
+opacity:.35;
+z-index:-1;
+animation:moveStars 150s linear infinite;
+}
+
+@keyframes moveStars{
+from{transform:translateY(0);}
+to{transform:translateY(-1000px);}
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+border-radius:25px;
+padding:25px;
+border:1px solid rgba(255,255,255,.1);
+box-shadow:0 0 30px rgba(168,85,247,.2);
+margin-bottom:20px;
+}
+
+.hero{
+text-align:center;
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.quote{
+color:#d8b4fe;
+margin-bottom:20px;
+}
+
+#clock{
+font-size:2rem;
+font-weight:700;
+}
+
+#date{
+margin-top:10px;
+}
+
+#countdown{
+margin-top:20px;
+font-size:1.5rem;
+color:#f9a8d4;
+font-weight:700;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:15px;
+background:#8b5cf6;
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+button:hover{
+background:#a855f7;
+}
+
+#waterDisplay{
+font-size:2rem;
+text-align:center;
+margin:15px 0;
+}
+
+.subjects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.subject{
+padding:20px;
+border-radius:20px;
+text-align:center;
+font-weight:700;
+background:rgba(255,255,255,.08);
+}
+
+.timeline li{
+list-style:none;
+padding:12px;
+margin:10px 0;
+background:rgba(255,255,255,.05);
+border-radius:12px;
+}
+
+#timer{
+font-size:3rem;
+text-align:center;
+margin:20px 0;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#d8b4fe;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2rem;
+}
+
+#clock{
+font-size:1.5rem;
+}
+
+#timer{
+font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<div class="glass hero">
+
+<h1>❤️ Love's Study Sanctuary ❤️</h1>
+
+<p class="quote">
+One chapter. One day. One victory at a time.
+</p>
+
+<div id="clock"></div>
+<div id="date"></div>
+
+<div id="countdown"></div>
+
+</div>
+
+<div class="grid">
+
+<div class="glass card">
+
+<h2>💧 Water Tracker</h2>
+
+<div id="waterDisplay">
+0 / 8 Glasses
+</div>
+
+<center>
+<button onclick="addWater()">
+Drink Water
+</button>
+</center>
+
+</div>
+
+<div class="glass card">
+
+<h2>🎧 Focus Timer</h2>
+
+<div id="timer">50:00</div>
+
+<center>
+<button onclick="startTimer()">
+Start Focus Session
+</button>
+</center>
+
+</div>
+
+</div>
+
+<div class="glass">
+
+<h2>📚 Subject Galaxy</h2>
+
+<div class="subjects">
+
+<div class="subject">🌾 AGR</div>
+<div class="subject">🌱 SAC</div>
+<div class="subject">💡 IDE</div>
+<div class="subject">⚙️ EXE</div>
+<div class="subject">💻 CSE</div>
+<div class="subject">⚡ REE</div>
+
+</div>
+
+</div>
+
+<div class="glass">
+
+<h2>📅 Daily Routine</h2>
+
+<ul class="timeline">
+
+<li>6:30 AM → Wake Up</li>
+<li>6:45 AM → Yoga / Pilates</li>
+<li>8:00 AM → AGR</li>
+<li>9:00 AM → SAC</li>
+<li>10:15 AM → IDE</li>
+<li>2:00 PM → EXE</li>
+<li>3:00 PM → CSE</li>
+<li>5:00 PM → REE</li>
+<li>8:15 PM → Workout</li>
+<li>9:15 PM → Revision</li>
+<li>11:00 PM → Sleep</li>
+
+</ul>
+
+</div>
+
+<div class="glass">
+
+<h2>💖 Open When Feeling Low</h2>
+
+<p id="message" style="text-align:center;margin:20px;">
+You are stronger than you think.
+</p>
+
+<center>
+<button onclick="newMessage()">
+Open
+</button>
+</center>
+
+</div>
+
+<footer>
+Made with ❤️ by Sneh
+</footer>
+
+</div>
+
+<script>
+
+function updateClock(){
+
+const now=new Date();
+
+document.getElementById("clock").innerHTML=
+now.toLocaleTimeString("en-IN");
+
+document.getElementById("date").innerHTML=
+now.toLocaleDateString("en-IN",{
+weekday:"long",
+day:"numeric",
+month:"long",
+year:"numeric"
+});
+
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+function updateCountdown(){
+
+const exam=new Date("2026-07-01T00:00:00");
+const now=new Date();
+
+const diff=exam-now;
+
+if(diff<0){
+document.getElementById("countdown").innerHTML=
+"🚀 Exam Day!";
+return;
+}
+
+const d=Math.floor(diff/86400000);
+const h=Math.floor(diff%86400000/3600000);
+const m=Math.floor(diff%3600000/60000);
+const s=Math.floor(diff%60000/1000);
+
+document.getElementById("countdown").innerHTML=
+`⏳ ${d} Days ${h} Hours ${m} Minutes ${s} Seconds`;
+
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+let water=
+Number(localStorage.getItem("water"))||0;
+
+function updateWater(){
+
+document.getElementById("waterDisplay").innerHTML=
+water+" / 8 Glasses";
+
+localStorage.setItem("water",water);
+
+}
+
+function addWater(){
+
+if(water<8){
+water++;
+updateWater();
+}
+
+}
+
+updateWater();
+
+let seconds=3000;
+let running=false;
+
+function startTimer(){
+
+if(running)return;
+
+running=true;
+
+const interval=setInterval(()=>{
+
+seconds--;
+
+const mins=Math.floor(seconds/60);
+const secs=seconds%60;
+
+document.getElementById("timer").innerHTML=
+String(mins).padStart(2,'0')
++":"+
+String(secs).padStart(2,'0');
+
+if(seconds<=0){
+
+clearInterval(interval);
+
+alert("🎉 Session Complete!");
+
+seconds=3000;
+
+document.getElementById("timer").innerHTML="50:00";
+
+running=false;
+
+}
+
+},1000);
+
+}
+
+const messages=[
+
+"❤️ Keep going. You're doing amazing.",
+
+"🌸 Progress matters more than perfection.",
+
+"✨ One page at a time.",
+
+"💜 Someone believes in you deeply.",
+
+"🌙 Take a breath. You've got this.",
+
+"🚀 Future you is proud of today's effort."
+
+];
+
+function newMessage(){
+
+const random=
+Math.floor(Math.random()*messages.length);
+
+document.getElementById("message").innerHTML=
+messages[random];
+
+}
+
+</script>
+
+</body>
+</html>
